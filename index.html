@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>حمولة | للنقل والشحن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172b40;font-family:Arial,sans-serif}
+header{background:#102b46;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header h1{font-size:34px;margin:0 0 8px}
+header p{margin:0;color:#d6e5f3}
+main{padding:18px;max-width:650px;margin:auto}
+.tabs{display:flex;gap:10px;margin:18px 0}
+button{border:0;border-radius:12px;padding:13px;background:#1479d0;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+.tabs button{flex:1;background:#dce8f3;color:#17344f}
+.tabs button.active{background:#1479d0;color:white}
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #142b4610}
+h2{font-size:20px;margin:0 0 15px}
+label{display:block;margin:13px 0 7px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;border:1px solid #d5dfe8;border-radius:10px;font-size:16px;background:white}
+textarea{min-height:75px}
+.primary{width:100%;margin-top:17px;background:#1479d0}
+.offer{border:1px solid #e1e8ef;border-radius:13px;padding:14px;margin:12px 0}
+.price{font-size:22px;font-weight:bold;color:#087b50}
+.muted{color:#687b8d;font-size:14px}
+.hidden{display:none}
+footer{text-align:center;color:#77899a;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🚚 حمولة</h1>
+<p>انقل حاجتك بسهولة.. اختار السائق المناسب ليك</p>
+</header>
+<main>
+<div class="tabs">
+<button id="customerTab" class="active" onclick="showMode('customer')">اطلب نقلة</button>
+<button id="driverTab" onclick="showMode('driver')">اشتغل سائق</button>
+</div>
+
+<section id="customer">
+<div class="card">
+<h2>📦 اطلب عربية نقل</h2>
+<label>مكان الاستلام</label>
+<input id="from" placeholder="اكتب عنوان الاستلام">
+<label>مكان التسليم</label>
+<input id="to" placeholder="اكتب عنوان التسليم">
+<label>نوع الحمولة</label>
+<select id="load">
+<option>أثاث منزل</option><option>أجهزة كهربائية</option>
+<option>بضائع</option><option>مواد بناء</option><option>أخرى</option>
+</select>
+<label>نوع السيارة</label>
+<select id="vehicle">
+<option>ربع نقل</option><option>نصف نقل</option>
+<option>جامبو</option><option>نقل ثقيل</option>
+</select>
+<label>ميعاد النقلة</label>
+<input id="date" type="datetime-local">
+<label>تفاصيل إضافية</label>
+<textarea id="details" placeholder="الدور، وجود أسانسير، عمال تحميل..."></textarea>
+<button class="primary" onclick="makeRequest()">اعرض طلب النقل</button>
+</div>
+<div id="offers" class="card hidden">
+<h2>🚚 عروض السائقين التجريبية</h2>
+<p class="muted">هذه عروض للعرض والتجربة فقط وليست حجوزات حقيقية.</p>
+<div class="offer">
+<strong>محمود حسن ⭐ 5.0</strong>
+<p class="price">1950 جنيه</p>
+<button onclick="choose('محمود حسن',1950)">اختار السائق</button>
+</div>
+<div class="offer">
+<strong>أحمد محمد ⭐ 4.8</strong>
+<p class="price">2100 جنيه</p>
+<button onclick="choose('أحمد محمد',2100)">اختار السائق</button>
+</div>
+<div class="offer">
+<strong>محمد علي ⭐ 4.9</strong>
+<p class="price">2250 جنيه</p>
+<button onclick="choose('محمد علي',2250)">اختار السائق</button>
+</div>
+<p id="confirmation"></p>
+</div>
+</section>
+
+<section id="driver" class="hidden">
+<div class="card">
+<h2>🚛 بوابة السائقين</h2>
+<p>سجّل بياناتك للانضمام إلى شبكة سائقي حمولة.</p>
+<label>الاسم</label><input placeholder="اسم السائق">
+<label>رقم الهاتف</label><input type="tel" placeholder="01xxxxxxxxx">
+<label>نوع السيارة</label>
+<select><option>ربع نقل</option><option>نصف نقل</option><option>جامبو</option><option>نقل ثقيل</option></select>
+<button class="primary" onclick="alert('هذه واجهة تجريبية. التسجيل الفعلي يحتاج خادمًا وقاعدة بيانات.')">تسجيل كسائق</button>
+</div>
+</section>
+
+<div class="card">
+<h2>🤖 مساعد حمولة الذكي</h2>
+<p>اسأل عن نوع العربية المناسبة لنقل حاجتك.</p>
+<input id="question" placeholder="مثال: أنقل عفش شقة 3 غرف">
+<button class="primary" onclick="askAI()">اسأل المساعد</button>
+<p id="answer"></p>
+<p class="muted">المساعد هنا تجريبي، وسيحتاج ربط خدمة ذكاء اصطناعي ليعمل فعليًا.</p>
+</div>
+</main>
+<footer>حمولة © 2026 - منصة نقل وشحن مصرية</footer>
+<script>
+function showMode(mode){
+document.getElementById('customer').classList.toggle('hidden',mode!=='customer');
+document.getElementById('driver').classList.toggle('hidden',mode!=='driver');
+document.getElementById('customerTab').classList.toggle('active',mode==='customer');
+document.getElementById('driverTab').classList.toggle('active',mode==='driver');
+}
+function makeRequest(){
+if(!document.getElementById('from').value.trim()||!document.getElementById('to').value.trim()){
+alert('اكتب مكان الاستلام والتسليم أولاً');return;
+}
+document.getElementById('offers').classList.remove('hidden');
+document.getElementById('offers').scrollIntoView({behavior:'smooth'});
+}
+function choose(name,price){
+document.getElementById('confirmation').innerText=
+'اخترت '+name+' بسعر '+price+' جنيه. هذا تأكيد تجريبي وليس حجزًا فعليًا.';
+}
+function askAI(){
+let q=document.getElementById('question').value;
+document.getElementById('answer').innerText=q?
+'لتحديد العربية المناسبة، نحتاج معرفة حجم الحمولة والمسافة. المساعد الذكي الفعلي سيتم ربطه لاحقًا.':
+'اكتب سؤالك الأول.';
+}
+</script>
+</body>
+</html>
